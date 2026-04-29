@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "📦 Install Dependencies",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/pip",
+            "args": ["install", "-r", "requirements.txt"],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "🚀 Run Full Pipeline",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": ["main.py"],
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "📊 Run Dashboard",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": ["dashboard.py"],
+            "problemMatcher": [],
+            "isBackground": true
+        },
+        {
+            "label": "🧪 Test Data Fetcher",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": ["-c", "from data_fetcher import DataFetcher; df = DataFetcher(); data = df.fetch_ohlcv('AAPL', start_date='2024-01-01'); print(f'Fetched {len(data)} rows'); print(data.head())"],
+            "problemMatcher": []
+        },
+        {
+            "label": "🧠 Test Feature Engineering",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "args": ["-c", "from data_fetcher import DataFetcher; from feature_engineering import FeatureEngineer; df = DataFetcher(); data = df.fetch_ohlcv('AAPL', start_date='2024-01-01'); fe = FeatureEngineer(); features = fe.create_features(data); print(f'Created {len(features.columns)} features')"],
+            "problemMatcher": []
+        },
+        {
+            "label": "✨ Format Code",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/black",
+            "args": ["*.py"],
+            "problemMatcher": []
+        }
+    ]
+}
